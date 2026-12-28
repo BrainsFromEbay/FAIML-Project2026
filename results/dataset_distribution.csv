@@ -1,0 +1,11 @@
+Class ID,Fashion Category,Training,Validation,Testing
+0,T-shirt/top,5100,900,1000
+1,Trouser,5100,900,1000
+2,Pullover,5100,900,1000
+3,Dress,5100,900,1000
+4,Coat,5100,900,1000
+5,Sandal,5100,900,1000
+6,Shirt,5100,900,1000
+7,Sneaker,5100,900,1000
+8,Bag,5100,900,1000
+9,Ankle boot,5100,900,1000
