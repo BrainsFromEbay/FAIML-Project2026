@@ -1,4 +1,3 @@
-
 import os
 import time
 import numpy as np
@@ -14,6 +13,7 @@ from sklearn.metrics import (
 )
 
 from load_dataset import load_dataset
+from cnn_model import FashionCNN
 
 
 # 1. Class names
@@ -29,36 +29,6 @@ CLASS_NAMES = [
     "Bag",
     "Ankle boot"
 ]
-
-
-# 2. Define the same CNN architecture used during training
-class FashionCNN(nn.Module):
-
-    def __init__(self):
-        super(FashionCNN, self).__init__()
-
-        self.features = nn.Sequential(
-            nn.Conv2d(1, 32, kernel_size=3, padding=1),
-            nn.ReLU(),
-            nn.MaxPool2d(2),
-
-            nn.Conv2d(32, 64, kernel_size=3, padding=1),
-            nn.ReLU(),
-            nn.MaxPool2d(2)
-        )
-
-        self.classifier = nn.Sequential(
-            nn.Flatten(),
-            nn.Linear(64 * 7 * 7, 128),
-            nn.ReLU(),
-            nn.Dropout(0.3),
-            nn.Linear(128, 10)
-        )
-
-    def forward(self, x):
-        x = self.features(x)
-        return self.classifier(x)
-
 
 # 3. Load the test dataset
 print("Loading test dataset...")
@@ -154,7 +124,7 @@ cnn_model = FashionCNN().to(device)
 
 cnn_model.load_state_dict(
     torch.load(
-        "models/cnn_model.pth",
+        "models/cnn_fashion.pth",
         map_location=device
     )
 )
@@ -163,7 +133,7 @@ cnn_model.eval()
 
 # Reshape images from (10000, 784) to (10000, 1, 28, 28)
 X_test_cnn = torch.tensor(
-    X_test.reshape(-1, 1, 28, 28),
+    X_test.reshape(-1, 1, 28, 28) * 2 - 1,
     dtype=torch.float32
 ).to(device)
 
