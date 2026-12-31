@@ -49,6 +49,12 @@ NOTE: After using the command above, the program needs the image path WITHOUT ""
 
 ## Dataset
 
+The prepared split is included. To recreate it, run from the project folder:
+
+```bash
+git clone https://github.com/zalandoresearch/fashion-mnist
+python src/prepare_dataset.py
+```
 Trained and evaluated on **Fashion-MNIST** (Zalando Research https://github.com/zalandoresearch/fashion-mnist). Includes 70,000 grayscale images, 28x28 pixels and 10 classes (T-shirt/top, Trousers, Pullover, Dress, Coat, Sandal, Shirt, Sneaker, Bag, Ankle boot)
 
 | Split | Images | Origin |

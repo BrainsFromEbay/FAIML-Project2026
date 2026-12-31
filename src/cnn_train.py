@@ -33,6 +33,7 @@ NUM_EPOCHS = 20
 
 SEED = 42
 
+# Set the device to GPU if available, otherwise use CPU
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 torch.manual_seed(SEED)
@@ -157,6 +158,7 @@ best_val_accuracy = -1.0
 
 start_time = time.time()
 
+# Training loop
 for epoch in range(NUM_EPOCHS):
 
     model.train()
