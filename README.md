@@ -37,7 +37,7 @@ Upload a picture of one clothing item (preferably one that matches the classes l
 
 The app shows the 28x28 image, the predictions of both models and the CNN's top 3 classes.
 
-A second tab shows the test results, confusion matrices and CNN learning curves.
+A second tab shows the precomputed test results, model comparison metrics, confusion matrices and CNN learning curves. These results are loaded from saved files and are not calculated from the uploaded image.
 
 To classify a single image from the command line:
 
@@ -103,6 +103,8 @@ Times depend on the computer used. The CNN is clearly more accurate while the SV
 ```
 app.py                   Streamlit application
 requirements.txt         Dependencies
+.streamlit/
+    config.toml          Streamlit theme configuration
 src/
     prepare_dataset.py   Creates the data split
     load_dataset.py      Loads the data split
